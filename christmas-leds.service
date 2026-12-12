@@ -1,0 +1,16 @@
+[Unit]
+Description=Christmas LED effects
+After=multi-user.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/leds
+ExecStart=/usr/bin/python3 -u /usr/local/leds/christmas.py
+# SIGINT lets the script blank the strip on stop
+KillSignal=SIGINT
+TimeoutStopSec=5
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
